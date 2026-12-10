@@ -131,7 +131,12 @@ Before any calculation, ask two things and record the answers:
    date including DST (1° longitude ≈ 4 minutes of Lagna shift; a wrong
    timezone is a 30–60+ minute time error and can change the Lagna sign).
    Ask explicitly: *"Please give the exact date, time and place — and tell me
-   plainly which detail you are not sure about, and by how much (±minutes)."*
+   plainly which detail you are not sure about, and by how much (±minutes)."
+   Use the strict fill-in format in
+   [`assets/intake-checklist.md`](./assets/intake-checklist.md) (YYYY-MM-DD date,
+   HH:MM:SS 24-hour time, source, ±minutes uncertainty, City/State/Country,
+   UTC offset) and **read the parsed values back for confirmation** before any
+   engine call. If a value is ambiguous, ask — never reinterpret it silently.*
 
 **Gate:** if the time is unknown or uncertainty is large, say plainly that
 Lagna, houses, vargas, dasha dates and Lagna-based transits will be

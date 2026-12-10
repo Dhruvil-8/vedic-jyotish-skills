@@ -36,6 +36,42 @@ detail you are not sure about, and by how much (±minutes)**. Guessing a time
 you are unsure of is worse than saying you are unsure: say so and the reading
 will be labelled partial instead of quietly wrong.
 
+## Required format (copy this block, fill every line, send back)
+
+Loose formats cause wrong charts: `12/01/1990` is ambiguous, `12:30ish` is
+unusable, `IST` is not an offset. Ask the user to copy and complete this exact
+block. `unknown` / `don't know` are valid answers where shown — a guessed
+value is not.
+
+```text
+Date of birth: YYYY-MM-DD            (e.g. 1990-01-01 — year first)
+Exact time: HH:MM:SS (24-hour)       (e.g. 12:34:56 — or write "unknown")
+Time source: hospital record | birth certificate | family report | rectified | don't know
+Time uncertainty: ±___ minutes       (0 = exact from a record; write "unsure" if unknown)
+Place of birth: City, State/Region, Country   (e.g. New Delhi, Delhi, India)
+Coordinates if known: latitude ___ , longitude ___   (decimal degrees; leave blank if unknown)
+Timezone on birth date: UTC+__:__    (e.g. UTC+05:30 — or write "don't know, please look it up")
+Unsure about: none | date | time | place  (if any: which detail, and by how much)
+Question: what do you want to ask about?
+```
+
+Wrong → right:
+
+| ✗ Do not send | ✓ Send instead |
+|---|---|
+| `12/01/1990` (12 Jan or 1 Dec?) | `1990-01-12` |
+| `12:30ish` / `around noon` | `12:30:00`, uncertainty `±10 minutes` — or `unknown` |
+| `12.30 pm` | `12:30:00` (24-hour) |
+| `Delhi` alone | `New Delhi, Delhi, India` (agent resolves coordinates, then reads back) |
+| `IST` | `UTC+05:30` |
+
+**Read-back confirmation (mandatory before any engine call):** restate the
+parsed values in plain words — *"1 January 1990, 12:34:56, New Delhi
+(UTC+05:30), time from hospital record, uncertain ±5 minutes"* — and wait for
+the user to confirm or correct. Never silently reinterpret an ambiguous date
+or time (e.g. swapping day/month, assuming am/pm, assuming a timezone). If a
+line is missing or ambiguous, ask only for that line; do not guess the rest.
+
 **Accepted input:** an MCP/API response or a JSON payload matching
 `assets/schemas/chart-input.schema.json`. A PDF, screenshot, or prose chart is a
 source document, not a payload; transcribe only explicit values and conventions

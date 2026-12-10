@@ -24,7 +24,11 @@ value the engine did not return; emit a `chart-request` instead.
 2. **Accuracy check.** Ask for exact date, time (with source), place and
    timezone, plus an explicit uncertainty statement — *"which detail are you
    not sure about, and by how much (±minutes)?"* Explain the drift impact
-   table in `assets/intake-checklist.md` before calculating. If the time is
+   table in `assets/intake-checklist.md` before calculating. Collect values in
+   that guide's strict fill-in format (YYYY-MM-DD, HH:MM:SS 24-hour, source,
+   ±minutes, City/State/Country, UTC offset) and **read the parsed values back
+   for confirmation** — never silently reinterpret an ambiguous date/time or
+   assume a timezone before calling the engine. If the time is
    unknown/very uncertain, apply the skill's gate: no Lagna/house/varga/
    dasha-date claims — partial Moon/nakshatra-level reading labelled
    low/speculative, or stop and ask for the exact time. Never default noon.

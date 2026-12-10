@@ -33,6 +33,10 @@ def test_pyjhora_engine_is_documented():
     assert "dhruvil8-pyjhora.hf.space" in intake
     assert "not sure about" in intake
     assert "±" in intake or "uncertain" in intake.lower()
+    # Strict fill-in format + read-back confirmation (prevents wrong-format input)
+    assert "YYYY-MM-DD" in intake and "HH:MM:SS" in intake
+    assert "Read-back" in intake
+    assert "read the parsed values back" in body.lower()
 
 
 def test_reference_map_covers_every_reference():
