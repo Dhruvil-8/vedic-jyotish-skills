@@ -4,30 +4,6 @@ All notable changes to the Vedic Jyotish Agent Skill are documented here. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the
 project uses [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
-
-### Added
-
-- PyJHora MCP/REST adapter guide (`assets/pyjhora-adapter-guide.md`): the skill
-  can now call the hosted PyJHora engine (MCP at
-  `https://dhruvil8-pyjhora.hf.space/mcp/`) or its REST API and map responses
-  into the chart contract, with live transits included in `chart/full`.
-- Intake gate: the agent asks which engine to use (hosted only with explicit
-  consent) and checks birth-data accuracy — exact date, time with source and
-  ±uncertainty, place/timezone — explaining Lagna/varga/dasha drift before any
-  calculation, and refusing time-sensitive claims when the time is unknown.
-
-### Changed
-
-- `ROADMAP.md` updated to reflect the completed integration items.
-- Release steps from the removed internal publishing checklist now live in
-  `CONTRIBUTING.md` ("Releasing").
-
-### Removed
-
-- `docs/publishing.md` — internal project-tracking checklist, not needed to
-  publish or use the skill.
-
 ## [2.0.0] — 2026-12-10
 
 A ground-up rewrite focused on traceability, tradition accuracy, and safety.
@@ -103,6 +79,14 @@ A ground-up rewrite focused on traceability, tradition accuracy, and safety.
   and publishing.
 - Validators, tests, evaluation cases, and CI.
 - Official Agent Skills `skills-ref` validation in CI.
+- PyJHora MCP/REST adapter guide (`assets/pyjhora-adapter-guide.md`): the skill
+  can call the hosted PyJHora engine (MCP at
+  `https://dhruvil8-pyjhora.hf.space/mcp/`) or its REST API and map responses
+  into the chart contract, with live transits included in `chart/full`.
+- Intake gate: the agent asks which engine to use (hosted only with explicit
+  consent) and checks birth-data accuracy — exact date, time with source and
+  ±uncertainty, place/timezone — explaining Lagna/varga/dasha drift before any
+  calculation, and refusing time-sensitive claims when the time is unknown.
 
 ### Changed
 
@@ -117,6 +101,8 @@ A ground-up rewrite focused on traceability, tradition accuracy, and safety.
 - Frontmatter follows the Agent Skills spec: top-level `license` and
   `compatibility`, string-only `metadata`.
 - Schemas moved under `assets/schemas/` to follow the spec's asset convention.
+- `ROADMAP.md` updated to reflect the completed integration items; release
+  steps now live in `CONTRIBUTING.md` ("Releasing").
 
 ### Fixed
 
@@ -189,6 +175,8 @@ A ground-up rewrite focused on traceability, tradition accuracy, and safety.
 - Calculation-adjacent language that could invite the agent to derive positions,
   dates, or scores.
 - Fear-based, fatalistic, and prescriptive remedy framing.
+- `docs/publishing.md` — internal project-tracking checklist, not needed to
+  publish or use the skill.
 
 ### Security
 
