@@ -51,7 +51,8 @@ value the engine did not return; emit a `chart-request` instead.
    `get_tajaka_annual_chart` / `POST /api/v1/chart/tajaka`,
    `get_panchanga` / `POST /api/v1/chart/panchanga`,
    `get_strengths`, `get_sphutas`, `get_doshas`, `get_argala`, `get_yogas`,
-   `get_next_eclipse`, `match_compatibility` (confirm boy/girl mapping with
+   `get_next_eclipse`, `list_eclipses`, `get_bhava_chalit_chart`,
+   `match_compatibility` (confirm boy/girl mapping with
    the user **before** calling; never infer it from names or order).
 4. **Validate** the assembled payload against
    `assets/schemas/chart-input.schema.json` and the semantic rules in
@@ -71,14 +72,15 @@ value the engine did not return; emit a `chart-request` instead.
 | `jaimini.chara_karakas[] {rank, karaka, planet, longitude_deg, sign}` | `karakas.chara` (direct; 8-karaka scheme incl. PiK) |
 | `jaimini.arudhas.A{n} {sign, lord, source_house, house_from_lagna}` | `charts.D1.arudhas` (direct) |
 | `jaimini.special_lagnas {HL,GL,SL,IL,AL,UL,Karakamsa}` | `charts.D1.special_lagnas` (direct; engine `house` values for HL/GL/SL/IL are **not** house-from-Lagna — drop that field and let house counting use signs) |
-| `ashtakavarga {bav{planet:{sign:bindus}}, sav{sign:bindus}}` | `charts.D1.ashtakavarga` (direct; engine Lagna contributor is excluded — BAV here is the 7-graha grid) |
+| `ashtakavarga {bav{planet:{sign:bindus}}, sav{sign:bindus}}` | `charts.D1.ashtakavarga` (direct; engine Lagna contributor is excluded — BAV here is the 7-graha grid; optional `sodhana_pindas`/`sodhita_bav` are supplied Sodhana calculation results — record as extensions, never recompute) |
 | `vimshottari_timeline` nested `{lord,start,end,antardashas[]->{...,pratyantardashas[]}}` (ISO datetimes) | `dashas.vimsottari.mahadashas` (direct). Set `seed_reference="Moon"`, `seed_nakshatra`/`seed_lord` from the D-1 Moon entry. `current`: pick the MD/AD/PD containing `as_of` by comparing supplied start/end dates. |
-| Other dasha systems (`/chart/dasha` periods) | Store under `dashas.rasi.<System>` / `dashas.conditional[]` extensions with engine provenance; interpret from there. Depth/serializer support varies by system — check `/api/v1/capabilities`. |
+| Other dasha systems (`/chart/dasha` periods) | Store under `dashas.rasi.<System>` / `dashas.conditional[]` extensions with engine provenance; interpret from there. Includes Panchasvara, Karana Chathuraseethi, Ashtakavarga dasha, Yoga Vimsottari, Nirayana, Navamsa, Karaka Kendradi, and Chakra. Depth/serializer support varies by system — check `/api/v1/capabilities`. |
 | `chart/full` response `transits` block (live at call time; omit the `transits` module only for chart-only calls) or `POST /calculate_transits` (`transit_planets[]` with `house_from_lagna/moon`, `natal_*_sign`) | `transits {as_of (ISO — live block's `as_of_utc`, or transit_date/time/offset for a specific moment), reference {natal_moon_sign, natal_lagna_sign, natal_moon_nakshatra}, planets[] {id, longitude_deg: full_degree, sign, house_from_moon, house_from_lagna, retrograde}}` — a natal reading needs no separate transit call unless a specific moment is required |
 | `/chart/tajaka` (`annual_lagna`, `planets[]`, `sahams{}`) | `annual_charts[] {system:"tajaka", year: target_year, start: varsha_pravesh date, chart:{lagna, planets (house ← house_from_annual_lagna)}, sahams: {name: longitude_deg}, muntha?, varshesha?}` — Muntha sign = lagna sign advanced one sign per completed year (symbolic counting from supplied Lagna); Varshesha planet from `lord_of_the_year_raw` only if it parses to a planet index, else omit. |
-| `/chart/strength` (`shadbala{planet:{total_rupas,...}}`) | `strength.shadbala` (direct totals) |
+| `/chart/strength` (`shadbala{...}`, `bhava_bala`, `vimshopaka_*`, `panchavargeeya_bala`, `dwadasavargeeya_bala`, `harsha_bala`, `bhava_drishti_bala`, `aspect_relationship`) | `strength.shadbala` (direct totals/components); remaining blocks under `strength` extensions with engine provenance (supplied values — do not recompute or re-band them) |
 | `/match/compatibility` North (`kootas{varna:{score,max},...}`, `total_score`) | `compatibility.ashtakoota {Varna:{score,max}, ..., total:{score:total_score, max:36}}`; `person_a/person_b` profiles from each chart's Moon (sign/nakshatra/pada). South method: store porutham flags under `compatibility.doshas[]` extensions. |
-| `/chart/eclipse`, `/chart/panchanga`, `/chart/muhurta` | No dedicated schema block: record as `transits` extension / reading `limits` and timing evidence. Never relay engine eclipse/dosha *texts* as verdicts. |
+| `/chart/bhava-chalit` (`houses[]{house,begin/madhya/end,planets[]}`) | Extension only (reading `limits` note): bhava-madhya spans are supplied supplementary data. This skill's house system stays **whole-sign** — never reassign planet houses from bhava spans or switch the reading to bhava-chalit. |
+| `/chart/eclipse`, `/chart/eclipses`, `/chart/panchanga` (incl. `durmuhurtam`, `shubha_hora` limbs), `/chart/muhurta` | No dedicated schema block: record as `transits` extension / reading `limits` and timing evidence (`eclipses` lists eclipses *visible at the place*). Never relay engine eclipse/dosha *texts* as verdicts. |
 
 ## MCP client configuration (example)
 
@@ -92,9 +94,10 @@ value the engine did not return; emit a `chart-request` instead.
 
 ## Conventions & limitations (state these in readings when relevant)
 
-- **Whole-sign houses only** on this engine path (`house_system: WholeSign`).
-  Bhava-chalit payloads are outside the supported contract — request a
-  whole-sign payload instead of converting.
+- **Whole-sign houses only** for interpretation on this engine path
+  (`house_system: WholeSign`). Bhava-madhya spans are available via
+  `/chart/bhava-chalit` as supplementary supplied data, but readings stay
+  whole-sign — never reassign houses from bhava spans or convert systems.
 - **Varga conventions:** the engine's wrapper implements PVR Ch.6 starting-sign
   rules per varga (incl. D2 Hora fixed Leo/Cancer, D10 odd-self/even-9th,
   D30 Trimsamsa parts). Verified parity with the Rust VedicJyotish backend on

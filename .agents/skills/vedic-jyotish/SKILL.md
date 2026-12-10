@@ -154,7 +154,8 @@ Never default to noon/sunrise/00:00. Record a stated uncertainty in
    `get_dasha_periods`, `calculate_transits`, `get_tajaka_annual_chart`,
    `get_next_eclipse`, `match_compatibility`, `get_panchanga`, `get_strengths`,
    `get_sphutas`, `get_doshas`, `get_argala`, `get_yogas`, `get_annual_dasha`,
-   `search_city`) or its REST API at `https://dhruvil8-pyjhora.hf.space`
+   `get_bhava_chalit_chart`, `list_eclipses`, `search_city`) or its REST API at
+   `https://dhruvil8-pyjhora.hf.space`
    (`/api/v1/chart/full`, `/api/v1/chart/dasha`, `/calculate_transits`, …).
    See [`assets/pyjhora-adapter-guide.md`](./assets/pyjhora-adapter-guide.md)
    for the endpoint→contract mapping. Call it with the user's confirmed birth
