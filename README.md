@@ -12,6 +12,16 @@ structured user payload and interprets it with classical Parashari, Jaimini, and
 Tajaka principles. It never calculates planetary positions, lagnas, nakshatras,
 vargas, dashas, transits, ashtakavarga, or compatibility scores.
 
+## Install
+
+```bash
+npx skills add Dhruvil-8/vedic-jyotish-skills --skill vedic-jyotish
+```
+
+Works in Claude Code, OpenCode, Cursor, Codex, and other Agent
+Skills-compatible runtimes. Preview what will be installed first with
+`npx skills add Dhruvil-8/vedic-jyotish-skills --list`.
+
 > [!IMPORTANT]
 > **AI-generated content — not professional advice.** This skill produces
 > AI-generated interpretations of traditional Jyotish symbolism. It is for
