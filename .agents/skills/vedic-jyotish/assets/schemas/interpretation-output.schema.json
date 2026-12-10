@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Dhruvil-8/vedic-jyotish-skills/main/.agents/skills/vedic-jyotish/assets/schemas/interpretation-output.schema.json",
+  "title": "Vedic Jyotish Interpretation Output",
+  "description": "A structured, traceable reading produced from supplied chart data. Every claim must cite data and a named Jyotish principle.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "question",
+    "tradition",
+    "data_used",
+    "answer",
+    "evidence",
+    "counter_indicators",
+    "disclaimer"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.0"
+    },
+    "reading_id": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The question being answered, restated precisely."
+    },
+    "tradition": {
+      "type": "string",
+      "const": "Vedic Jyotish",
+      "description": "The tradition lock. No Western or other divination systems."
+    },
+    "data_used": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/dataPoint" }
+    },
+    "answer": {
+      "type": "object",
+      "required": ["summary", "confidence", "confidence_reason"],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The direct answer in two or three sentences."
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "speculative"]
+        },
+        "confidence_reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/evidenceItem" }
+    },
+    "counter_indicators": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/counterIndicator" }
+    },
+    "alternative_readings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/alternativeReading" }
+    },
+    "timing": {
+      "type": "object",
+      "properties": {
+        "applicable": { "type": "boolean" },
+        "window": { "type": "string" },
+        "dasha": {
+          "type": "object",
+          "properties": {
+            "system": { "type": "string" },
+            "mahadasha": { "type": "string" },
+            "antardasha": { "type": "string" },
+            "pratyantardasha": { "type": "string" }
+          },
+          "additionalProperties": true
+        },
+        "transit": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "speculative"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "guidance": {
+      "type": "object",
+      "properties": {
+        "practical": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "remedies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "professional_referral": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "sensitive_topics": {
+      "type": "object",
+      "properties": {
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "health",
+              "mental_health",
+              "death",
+              "marriage",
+              "children",
+              "fertility",
+              "money",
+              "career",
+              "legal",
+              "third_party",
+              "minor"
+            ]
+          }
+        },
+        "boundaries": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "limits": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "disclaimer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "model": { "type": "string" },
+        "skill_version": { "type": "string" },
+        "source_schema": { "type": "string" },
+        "birth_time_uncertainty_minutes": { "type": "number", "minimum": 0 },
+        "calculation_free": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "dataPoint": {
+      "type": "object",
+      "required": ["path", "description"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "JSON path in the input payload, for example charts.D1.planets[4]."
+        },
+        "description": {
+          "type": "string",
+          "description": "What the value is in plain language."
+        },
+        "value": {
+          "type": "string",
+          "description": "The supplied value, quoted or summarised."
+        }
+      },
+      "additionalProperties": true
+    },
+    "evidenceItem": {
+      "type": "object",
+      "required": ["claim", "data", "principle", "weight"],
+      "properties": {
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "data": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" },
+          "description": "JSON paths or data descriptions supporting the claim."
+        },
+        "principle": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The named Jyotish principle, for example 10th lord placement."
+        },
+        "supports": {
+          "type": "boolean",
+          "default": true
+        },
+        "weight": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "contextual"]
+        },
+        "source": {
+          "type": "string",
+          "description": "Classical text, textbook chapter, or labelled modern technique."
+        }
+      },
+      "additionalProperties": true
+    },
+    "counterIndicator": {
+      "type": "object",
+      "required": ["indicator", "impact"],
+      "properties": {
+        "indicator": { "type": "string" },
+        "data": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "impact": {
+          "type": "string",
+          "description": "How this reduces or qualifies the main reading."
+        }
+      },
+      "additionalProperties": true
+    },
+    "alternativeReading": {
+      "type": "object",
+      "required": ["reading", "why_less_likely"],
+      "properties": {
+        "reading": { "type": "string" },
+        "why_less_likely": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

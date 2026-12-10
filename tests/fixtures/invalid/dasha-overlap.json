@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.0",
+  "metadata": {
+    "source": "demo",
+    "zodiac": "sidereal",
+    "ayanamsa": "Lahiri",
+    "house_system": "whole_sign",
+    "node_type": "true"
+  },
+  "subject": {
+    "birth": {
+      "date": "1990-01-01",
+      "time": "12:34:56",
+      "timezone": "Asia/Kolkata",
+      "place": { "latitude": 28.6139, "longitude": 77.209 }
+    }
+  },
+  "charts": {
+    "D1": {
+      "lagna": { "longitude_deg": 134.2, "sign": "Le", "sign_degree": 14.2 },
+      "planets": [
+        {
+          "id": "sun",
+          "longitude_deg": 150.5,
+          "sign": "Vi",
+          "house": 2,
+          "retrograde": false
+        }
+      ]
+    }
+  },
+  "dashas": {
+    "vimsottari": {
+      "mahadashas": [
+        { "lord": "Moon", "start": "1990-01-01", "end": "2005-01-01" },
+        { "lord": "Mars", "start": "2000-01-01", "end": "2007-01-01" }
+      ]
+    }
+  }
+}

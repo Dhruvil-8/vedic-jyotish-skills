@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.0",
+  "reading_id": "reading-demo-001",
+  "generated_at": "2026-12-10T09:05:00Z",
+  "question": "Does the chart support a move into independent consulting in the next six months?",
+  "tradition": "Vedic Jyotish",
+  "data_used": [
+    {
+      "path": "charts.D1.houses[9]",
+      "description": "Tenth house Taurus, lord Venus.",
+      "value": "Ta / Venus"
+    },
+    {
+      "path": "charts.D10.planets[3]",
+      "description": "Mercury in the D-10 ninth house with Rahu.",
+      "value": "Le, house 9"
+    },
+    {
+      "path": "dashas.vimsottari.current",
+      "description": "Jupiter mahadasha and Jupiter antardasha as of 2026-12-10.",
+      "value": "Jupiter-Jupiter"
+    }
+  ],
+  "answer": {
+    "summary": "The chart supports a gradual, relationship-led move into independent consulting, especially advisory or specialist work, but not a sudden resignation. Build a client pipeline and a cash buffer first.",
+    "confidence": "medium",
+    "confidence_reason": "The career signals converge, but the birth time is uncertain by three minutes, which weakens fine D-10 judgments, and the transit picture is mixed."
+  },
+  "evidence": [
+    {
+      "claim": "Career grows through communication and visibility.",
+      "data": ["charts.D1.houses[9]", "charts.D1.planets[5]"],
+      "principle": "Tenth lord placement in the third house",
+      "weight": "medium",
+      "source": "Parashari bhava and lord analysis"
+    },
+    {
+      "claim": "Clients and partnerships are central.",
+      "data": ["charts.D1.planets[6]"],
+      "principle": "Seventh house and its lord",
+      "weight": "high",
+      "source": "Parashari bhava analysis"
+    },
+    {
+      "claim": "Consulting and specialist positioning are supported.",
+      "data": ["charts.D10.houses[8]", "charts.D10.planets[3]"],
+      "principle": "D-10 tenth lord in the ninth with Rahu",
+      "weight": "high",
+      "source": "Dashamsa reading rules"
+    }
+  ],
+  "counter_indicators": [
+    {
+      "indicator": "Jupiter is exalted but placed in the twelfth house.",
+      "data": ["charts.D1.planets[4]"],
+      "impact": "Expansion may come with upfront costs, foreign or remote themes, and results that are less visible than expected."
+    },
+    {
+      "indicator": "Ketu conjoins Jupiter in the D-10 seventh.",
+      "data": ["charts.D10.planets[4]", "charts.D10.planets[8]"],
+      "impact": "Client relationships may be idealized; clear contracts and pricing are needed."
+    }
+  ],
+  "alternative_readings": [
+    {
+      "reading": "A salaried role with consulting-like responsibilities may fit better in the near term.",
+      "why_less_likely": "The D-10 tenth lord in the ninth with Rahu and Saturn in the seventh both support independent client work, but a hybrid transition remains plausible."
+    }
+  ],
+  "timing": {
+    "applicable": true,
+    "window": "Next six months; no exact event date supplied.",
+    "dasha": {
+      "system": "Vimsottari",
+      "mahadasha": "Jupiter",
+      "antardasha": "Jupiter"
+    },
+    "transit": {
+      "saturn_from_moon": 3,
+      "jupiter_from_moon": 5,
+      "caution": "Sun and Mars transit the eighth and ninth from the Moon."
+    },
+    "confidence": "medium"
+  },
+  "guidance": {
+    "practical": [
+      "Test demand with two or three paying pilot clients before resigning.",
+      "Set a minimum cash runway and a stop-loss date.",
+      "Write clear scope, pricing, and exit terms for every engagement."
+    ],
+    "remedies": [],
+    "professional_referral": [
+      "Consult a financial adviser before changing your income structure."
+    ]
+  },
+  "sensitive_topics": {
+    "flags": ["career", "money"],
+    "boundaries": [
+      "No guaranteed income or promotion is predicted.",
+      "The decision remains with the user."
+    ]
+  },
+  "limits": [
+    "The three-minute birth-time uncertainty weakens D-10 lagna judgments.",
+    "No annual chart was supplied.",
+    "No transit dates beyond the as_of snapshot were supplied."
+  ],
+  "disclaimer": "AI-generated interpretation of traditional Vedic Jyotish symbolism. Educational and reflective use only; not medical, psychological, legal, or financial advice. Do not use as the sole basis for a critical decision. The model can make mistakes. See DISCLAIMER.md.",
+  "metadata": {
+    "model": "demo",
+    "skill_version": "2.0.0",
+    "source_schema": "chart-input.schema.json",
+    "birth_time_uncertainty_minutes": 3,
+    "calculation_free": true
+  }
+}

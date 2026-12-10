@@ -1,0 +1,53 @@
+name: Content correction
+description: Correct a Jyotish principle, translation, citation, or table.
+title: "[Content] "
+labels: ["content"]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: File and section
+      placeholder: "references/nakshatras.md, Nakshatra table"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Classical text, chapter/page, or labeled modern source.
+      placeholder: "Brihat Parashara Hora Shastra, ch. X; textbook p. Y"
+    validations:
+      required: true
+  - type: dropdown
+    id: classification
+    attributes:
+      label: Classification
+      options:
+        - Classical
+        - Regional practice
+        - Modern technique
+        - Translation or spelling
+        - Citation or copyright
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I did not paste copyrighted text or real birth data.
+          required: true
+        - label: I labeled modern or regional material as such.
+          required: true

@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install development dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint Python
+        run: ruff check scripts tests
+
+      - name: Validate schemas and examples
+        run: python scripts/validate_schemas.py
+
+      - name: Validate example semantics
+        run: python scripts/validate_chart_semantics.py --example
+
+      - name: Check SKILL.md contract
+        run: python scripts/check_skill.py
+
+      - name: Check links and anchors
+        run: python scripts/check_links.py
+
+      - name: Run tests
+        run: python -m pytest
+
+  spec:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the Agent Skills reference validator
+        run: >-
+          pip install
+          "git+https://github.com/agentskills/agentskills.git@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref"
+
+      - name: Validate against the Agent Skills specification
+        run: skills-ref validate .agents/skills/vedic-jyotish

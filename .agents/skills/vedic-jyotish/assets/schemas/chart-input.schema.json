@@ -1,0 +1,892 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Dhruvil-8/vedic-jyotish-skills/main/.agents/skills/vedic-jyotish/assets/schemas/chart-input.schema.json",
+  "title": "Vedic Jyotish Calculated Chart Input",
+  "description": "A calculated, sidereal, whole-sign Vedic chart payload. The interpreting agent must never compute these values.",
+  "type": "object",
+  "required": ["schema_version", "metadata", "subject", "charts"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.0",
+      "description": "Contract version."
+    },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "subject": { "$ref": "#/$defs/subject" },
+    "charts": {
+      "type": "object",
+      "description": "Calculated divisional charts keyed by varga name.",
+      "required": ["D1"],
+      "patternProperties": {
+        "^D(1|2|3|4|5|6|7|8|9|10|11|12|16|20|24|27|30|40|45|60)$": {
+          "$ref": "#/$defs/chart"
+        }
+      },
+      "additionalProperties": false
+    },
+    "karakas": { "$ref": "#/$defs/karakas" },
+    "strength": { "$ref": "#/$defs/strength" },
+    "dashas": { "$ref": "#/$defs/dashas" },
+    "transits": { "$ref": "#/$defs/transits" },
+    "annual_charts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/annualChart" }
+    },
+    "compatibility": { "$ref": "#/$defs/compatibility" },
+    "muhurta": { "$ref": "#/$defs/muhurta" },
+    "prasna": { "$ref": "#/$defs/prasna" }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "sign": {
+      "type": "string",
+      "enum": ["Ar", "Ta", "Ge", "Cn", "Le", "Vi", "Li", "Sc", "Sg", "Cp", "Aq", "Pi"]
+    },
+    "planetName": {
+      "type": "string",
+      "enum": ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"]
+    },
+    "planetId": {
+      "type": "string",
+      "enum": ["sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu"]
+    },
+    "nakshatra": {
+      "type": "string",
+      "enum": [
+        "Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra",
+        "Punarvasu", "Pushya", "Ashlesha", "Magha", "Purva Phalguni",
+        "Uttara Phalguni", "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha",
+        "Jyeshtha", "Mula", "Purva Ashadha", "Uttara Ashadha", "Shravana",
+        "Dhanishta", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["source", "zodiac", "ayanamsa", "house_system", "node_type"],
+      "properties": {
+        "source": { "type": "string", "enum": ["mcp", "api", "user", "document", "demo"] },
+        "engine": { "type": "string" },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "zodiac": { "type": "string", "const": "sidereal" },
+        "ayanamsa": { "type": "string", "minLength": 1 },
+        "ayanamsa_degrees": { "type": "number", "minimum": 0, "maximum": 30 },
+        "house_system": { "type": "string", "const": "whole_sign" },
+        "node_type": { "type": "string", "enum": ["mean", "true"] },
+        "year_length_days": { "type": "number", "exclusiveMinimum": 0 },
+        "varga_conventions": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "birth_time_uncertainty_minutes": { "type": "number", "minimum": 0 },
+        "timezone": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "subject": {
+      "type": "object",
+      "minProperties": 1,
+      "anyOf": [
+        { "required": ["name"] },
+        { "required": ["sex"] },
+        { "required": ["birth"] }
+      ],
+      "properties": {
+        "name": { "type": "string" },
+        "sex": { "type": "string", "enum": ["female", "male", "other", "unspecified"] },
+        "birth": { "$ref": "#/$defs/birth" }
+      },
+      "additionalProperties": true
+    },
+    "birth": {
+      "type": "object",
+      "required": ["date", "time", "place"],
+      "anyOf": [
+        { "required": ["timezone"] },
+        { "required": ["utc_offset"] },
+        { "required": ["datetime_utc"] }
+      ],
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "time": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$" },
+        "timezone": { "type": "string" },
+        "utc_offset": { "type": "string", "pattern": "^[+-](0\\d|1\\d|2[0-3]):[0-5]\\d$" },
+        "datetime_utc": { "type": "string", "format": "date-time" },
+        "julian_day_ut": { "type": "number" },
+        "place": { "$ref": "#/$defs/place" }
+      },
+      "additionalProperties": true
+    },
+    "place": {
+      "type": "object",
+      "required": ["latitude", "longitude"],
+      "properties": {
+        "name": { "type": "string" },
+        "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+        "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+        "altitude_m": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "chart": {
+      "type": "object",
+      "required": ["lagna", "planets"],
+      "properties": {
+        "lagna": { "$ref": "#/$defs/lagna" },
+        "planets": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 9,
+          "items": { "$ref": "#/$defs/planet" }
+        },
+        "houses": {
+          "type": "array",
+          "minItems": 12,
+          "maxItems": 12,
+          "items": { "$ref": "#/$defs/house" }
+        },
+        "arudhas": { "$ref": "#/$defs/arudhas" },
+        "special_lagnas": { "$ref": "#/$defs/specialLagnas" },
+        "ashtakavarga": { "$ref": "#/$defs/ashtakavarga" },
+        "upagrahas": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/upagraha" }
+        },
+        "yogas": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/yoga" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "lagna": {
+      "type": "object",
+      "required": ["longitude_deg", "sign"],
+      "properties": {
+        "longitude_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "sign": { "$ref": "#/$defs/sign" },
+        "sign_degree": { "type": "number", "minimum": 0, "exclusiveMaximum": 30 },
+        "nakshatra": { "$ref": "#/$defs/nakshatra" },
+        "nakshatra_pada": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "lord": { "$ref": "#/$defs/planetName" }
+      },
+      "additionalProperties": true
+    },
+    "planet": {
+      "type": "object",
+      "required": ["id", "longitude_deg", "sign", "retrograde"],
+      "properties": {
+        "id": { "$ref": "#/$defs/planetId" },
+        "name": { "$ref": "#/$defs/planetName" },
+        "longitude_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "latitude_deg": { "type": "number" },
+        "speed_deg_per_day": { "type": "number" },
+        "sign": { "$ref": "#/$defs/sign" },
+        "sign_degree": { "type": "number", "minimum": 0, "exclusiveMaximum": 30 },
+        "house": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "nakshatra": { "$ref": "#/$defs/nakshatra" },
+        "nakshatra_pada": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "nakshatra_lord": { "$ref": "#/$defs/planetName" },
+        "retrograde": { "type": "boolean" },
+        "combust": { "type": "boolean" },
+        "dignity": {
+          "type": "string",
+          "enum": ["exalted", "moolatrikona", "own", "friend", "neutral", "enemy", "debilitated"]
+        },
+        "vargottama": { "type": "boolean" },
+        "avastha": { "$ref": "#/$defs/avastha" }
+      },
+      "additionalProperties": true
+    },
+    "avastha": {
+      "type": "object",
+      "properties": {
+        "age": { "type": "string", "enum": ["Saisava", "Kumaara", "Yuva", "Vriddha", "Mrita"] },
+        "alertness": { "type": "string", "enum": ["Jaagrita", "Swapna", "Sushupta"] },
+        "mood": { "type": "string" },
+        "activity": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "house": {
+      "type": "object",
+      "required": ["number", "sign", "lord"],
+      "properties": {
+        "number": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "sign": { "$ref": "#/$defs/sign" },
+        "lord": { "$ref": "#/$defs/planetName" },
+        "cusp_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "occupants": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/planetName" }
+        },
+        "aspects": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/aspect" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "aspect": {
+      "type": "object",
+      "required": ["planet", "type"],
+      "properties": {
+        "planet": { "$ref": "#/$defs/planetName" },
+        "type": { "type": "string", "enum": ["graha_drishti", "rasi_drishti"] },
+        "strength": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "upagraha": {
+      "type": "object",
+      "required": ["id", "longitude_deg", "sign"],
+      "properties": {
+        "id": { "type": "string" },
+        "longitude_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "sign": { "$ref": "#/$defs/sign" },
+        "house": { "type": "integer", "minimum": 1, "maximum": 12 }
+      },
+      "additionalProperties": true
+    },
+    "arudhas": {
+      "type": "object",
+      "required": ["A1", "A12"],
+      "patternProperties": {
+        "^A([1-9]|1[0-2])$": { "$ref": "#/$defs/arudha" }
+      },
+      "additionalProperties": false
+    },
+    "arudha": {
+      "type": "object",
+      "required": ["sign", "lord", "source_house"],
+      "properties": {
+        "sign": { "$ref": "#/$defs/sign" },
+        "lord": { "$ref": "#/$defs/planetName" },
+        "source_house": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "exception_applied": { "type": "boolean" },
+        "house_from_lagna": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "longitude_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 }
+      },
+      "additionalProperties": true
+    },
+    "specialLagnas": {
+      "type": "object",
+      "properties": {
+        "AL": { "$ref": "#/$defs/specialPoint" },
+        "UL": { "$ref": "#/$defs/specialPoint" },
+        "HL": { "$ref": "#/$defs/specialPoint" },
+        "GL": { "$ref": "#/$defs/specialPoint" },
+        "SL": { "$ref": "#/$defs/specialPoint" },
+        "BL": { "$ref": "#/$defs/specialPoint" },
+        "Paaka": { "$ref": "#/$defs/specialPoint" },
+        "Karakamsa": { "$ref": "#/$defs/specialPoint" },
+        "Indu": { "$ref": "#/$defs/specialPoint" }
+      },
+      "additionalProperties": true
+    },
+    "specialPoint": {
+      "type": "object",
+      "required": ["sign"],
+      "properties": {
+        "sign": { "$ref": "#/$defs/sign" },
+        "longitude_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "house": { "type": "integer", "minimum": 1, "maximum": 12 }
+      },
+      "additionalProperties": true
+    },
+    "ashtakavarga": {
+      "type": "object",
+      "properties": {
+        "bav": { "$ref": "#/$defs/bav" },
+        "sav": { "$ref": "#/$defs/sav" },
+        "kakshya": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/kakshya" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "bav": {
+      "type": "object",
+      "properties": {
+        "Sun": { "$ref": "#/$defs/signBindus" },
+        "Moon": { "$ref": "#/$defs/signBindus" },
+        "Mars": { "$ref": "#/$defs/signBindus" },
+        "Mercury": { "$ref": "#/$defs/signBindus" },
+        "Jupiter": { "$ref": "#/$defs/signBindus" },
+        "Venus": { "$ref": "#/$defs/signBindus" },
+        "Saturn": { "$ref": "#/$defs/signBindus" }
+      },
+      "additionalProperties": false
+    },
+    "signBindus": {
+      "type": "object",
+      "required": ["Ar", "Ta", "Ge", "Cn", "Le", "Vi", "Li", "Sc", "Sg", "Cp", "Aq", "Pi"],
+      "properties": {
+        "Ar": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "Ta": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "Ge": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "Cn": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "Le": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "Vi": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "Li": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "Sc": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "Sg": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "Cp": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "Aq": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "Pi": { "type": "integer", "minimum": 0, "maximum": 8 }
+      },
+      "additionalProperties": false
+    },
+    "sav": {
+      "type": "object",
+      "required": ["Ar", "Ta", "Ge", "Cn", "Le", "Vi", "Li", "Sc", "Sg", "Cp", "Aq", "Pi"],
+      "properties": {
+        "Ar": { "type": "integer", "minimum": 0, "maximum": 56 },
+        "Ta": { "type": "integer", "minimum": 0, "maximum": 56 },
+        "Ge": { "type": "integer", "minimum": 0, "maximum": 56 },
+        "Cn": { "type": "integer", "minimum": 0, "maximum": 56 },
+        "Le": { "type": "integer", "minimum": 0, "maximum": 56 },
+        "Vi": { "type": "integer", "minimum": 0, "maximum": 56 },
+        "Li": { "type": "integer", "minimum": 0, "maximum": 56 },
+        "Sc": { "type": "integer", "minimum": 0, "maximum": 56 },
+        "Sg": { "type": "integer", "minimum": 0, "maximum": 56 },
+        "Cp": { "type": "integer", "minimum": 0, "maximum": 56 },
+        "Aq": { "type": "integer", "minimum": 0, "maximum": 56 },
+        "Pi": { "type": "integer", "minimum": 0, "maximum": 56 }
+      },
+      "additionalProperties": false
+    },
+    "kakshya": {
+      "type": "object",
+      "required": ["planet", "sign", "kakshya_lord", "bindu"],
+      "properties": {
+        "planet": { "$ref": "#/$defs/planetName" },
+        "sign": { "$ref": "#/$defs/sign" },
+        "kakshya_lord": { "$ref": "#/$defs/planetName" },
+        "bindu": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "karakas": {
+      "type": "object",
+      "properties": {
+        "chara": {
+          "type": "array",
+          "minItems": 7,
+          "maxItems": 8,
+          "items": { "$ref": "#/$defs/charaKaraka" }
+        },
+        "sthira": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/planetName" }
+        },
+        "naisargika": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/planetName" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "charaKaraka": {
+      "type": "object",
+      "required": ["rank", "karaka", "planet"],
+      "properties": {
+        "rank": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "karaka": {
+          "type": "string",
+          "enum": ["AK", "AmK", "BK", "MK", "PiK", "PK", "GK", "DK"]
+        },
+        "planet": { "$ref": "#/$defs/planetName" },
+        "longitude_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "sign": { "$ref": "#/$defs/sign" }
+      },
+      "additionalProperties": true
+    },
+    "strength": {
+      "type": "object",
+      "properties": {
+        "shadbala": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "total_rupas": { "type": "number" },
+              "rank": { "type": "integer", "minimum": 1 }
+            },
+            "additionalProperties": true
+          }
+        },
+        "vimshopaka": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "score": { "type": "number" },
+              "group": { "type": "string" }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "dashas": {
+      "type": "object",
+      "properties": {
+        "vimsottari": { "$ref": "#/$defs/vimsottari" },
+        "conditional": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/conditionalDasha" }
+        },
+        "rasi": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "vimsottari": {
+      "type": "object",
+      "properties": {
+        "seed_reference": {
+          "type": "string",
+          "enum": ["Moon", "Lagna", "Sun"],
+          "description": "The reference used to seed the Vimsottari sequence. Moon is the default."
+        },
+        "seed_nakshatra": { "$ref": "#/$defs/nakshatra" },
+        "seed_lord": { "$ref": "#/$defs/planetName" },
+        "balance": { "$ref": "#/$defs/dashaPeriod" },
+        "mahadashas": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dashaPeriod" }
+        },
+        "current": { "$ref": "#/$defs/currentDasha" }
+      },
+      "additionalProperties": true
+    },
+    "dashaPeriod": {
+      "type": "object",
+      "required": ["lord", "start", "end"],
+      "properties": {
+        "lord": { "$ref": "#/$defs/planetName" },
+        "start": { "type": "string" },
+        "end": { "type": "string" },
+        "years": { "type": "number", "minimum": 0 },
+        "antardashas": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dashaPeriod" }
+        },
+        "pratyantardashas": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dashaPeriod" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "currentDasha": {
+      "type": "object",
+      "properties": {
+        "as_of": { "type": "string" },
+        "mahadasha": { "$ref": "#/$defs/planetName" },
+        "antardasha": { "$ref": "#/$defs/planetName" },
+        "pratyantardasha": { "$ref": "#/$defs/planetName" }
+      },
+      "additionalProperties": true
+    },
+    "conditionalDasha": {
+      "type": "object",
+      "required": ["name", "condition_met"],
+      "properties": {
+        "name": { "type": "string" },
+        "condition_met": { "type": "boolean" },
+        "controlling_planet": { "$ref": "#/$defs/planetName" },
+        "current_period": { "$ref": "#/$defs/dashaPeriod" }
+      },
+      "additionalProperties": true
+    },
+    "transits": {
+      "type": "object",
+      "required": ["as_of", "reference", "planets"],
+      "properties": {
+        "as_of": { "type": "string", "format": "date-time" },
+        "reference": {
+          "type": "object",
+          "properties": {
+            "natal_moon_sign": { "$ref": "#/$defs/sign" },
+            "natal_lagna_sign": { "$ref": "#/$defs/sign" },
+            "natal_moon_nakshatra": { "$ref": "#/$defs/nakshatra" }
+          },
+          "additionalProperties": true
+        },
+        "planets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/transitPlanet" }
+        },
+        "vedha_pairs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/vedhaPair" }
+        },
+        "stationary_events": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/stationaryEvent" }
+        },
+        "sbc": {
+          "type": "object",
+          "properties": {
+            "available": { "type": "boolean" },
+            "vedhas": {
+              "type": "array",
+              "items": { "type": "object", "additionalProperties": true }
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "transitPlanet": {
+      "type": "object",
+      "required": ["id", "longitude_deg", "sign"],
+      "properties": {
+        "id": { "$ref": "#/$defs/planetId" },
+        "longitude_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "sign": { "$ref": "#/$defs/sign" },
+        "house_from_moon": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "house_from_lagna": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "nakshatra": { "$ref": "#/$defs/nakshatra" },
+        "pada": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "retrograde": { "type": "boolean" },
+        "stationary": { "type": "boolean" },
+        "murthi": {
+          "type": "string",
+          "enum": ["Swarna", "Rajata", "Taamra", "Loha"]
+        },
+        "tara": {
+          "type": "string",
+          "enum": ["Janma", "Sampat", "Vipat", "Kshema", "Pratyak", "Saadhana", "Naidhana", "Mitra", "Parama Mitra"]
+        },
+        "vedha": { "$ref": "#/$defs/vedha" },
+        "bav": { "type": "integer", "minimum": 0, "maximum": 8 },
+        "sav": { "type": "integer", "minimum": 0, "maximum": 56 },
+        "kakshya_lord": { "$ref": "#/$defs/planetName" },
+        "kakshya_bindu": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "vedha": {
+      "type": "object",
+      "properties": {
+        "obstructed": { "type": "boolean" },
+        "by": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "vedhaPair": {
+      "type": "object",
+      "properties": {
+        "planet_a": { "$ref": "#/$defs/planetName" },
+        "planet_b": { "$ref": "#/$defs/planetName" },
+        "house_a": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "house_b": { "type": "integer", "minimum": 1, "maximum": 12 }
+      },
+      "additionalProperties": true
+    },
+    "stationaryEvent": {
+      "type": "object",
+      "required": ["planet", "type", "datetime_utc", "sign"],
+      "description": "A supplied station of a graha. The textbook notes that Saturn and Jupiter stationary transits over key houses can activate a theme; the agent reads supplied events and never computes station dates.",
+      "properties": {
+        "planet": { "$ref": "#/$defs/planetName" },
+        "type": {
+          "type": "string",
+          "enum": ["stationary_retrograde", "stationary_direct", "stationary"]
+        },
+        "datetime_utc": { "type": "string", "format": "date-time" },
+        "sign": { "$ref": "#/$defs/sign" },
+        "longitude_deg": { "type": "number", "minimum": 0, "exclusiveMaximum": 360 },
+        "nakshatra": { "$ref": "#/$defs/nakshatra" },
+        "house_from_moon": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "house_from_lagna": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "annualChart": {
+      "type": "object",
+      "required": ["system", "year", "start", "end", "chart"],
+      "properties": {
+        "system": { "type": "string", "enum": ["tajaka", "tithi_pravesha"] },
+        "year": { "type": "integer" },
+        "start": { "type": "string" },
+        "end": { "type": "string" },
+        "chart": { "$ref": "#/$defs/chart" },
+        "muntha": { "$ref": "#/$defs/muntha" },
+        "varshesha": { "$ref": "#/$defs/varshesha" },
+        "sahams": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 360
+          }
+        },
+        "dashas": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "muntha": {
+      "type": "object",
+      "required": ["sign"],
+      "properties": {
+        "sign": { "$ref": "#/$defs/sign" },
+        "house_from_annual_lagna": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "lord": { "$ref": "#/$defs/planetName" }
+      },
+      "additionalProperties": true
+    },
+    "varshesha": {
+      "type": "object",
+      "required": ["planet"],
+      "properties": {
+        "planet": { "$ref": "#/$defs/planetName" },
+        "panchavargiya_bala": { "type": "number" },
+        "candidates": {
+          "type": "array",
+          "items": { "type": "object", "additionalProperties": true }
+        }
+      },
+      "additionalProperties": true
+    },
+    "compatibility": {
+      "type": "object",
+      "required": ["person_a", "person_b", "ashtakoota"],
+      "properties": {
+        "person_a": { "$ref": "#/$defs/moonPerson" },
+        "person_b": { "$ref": "#/$defs/moonPerson" },
+        "ashtakoota": { "$ref": "#/$defs/ashtakoota" },
+        "doshas": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dosha" }
+        },
+        "dasha_sync": {
+          "type": "array",
+          "items": { "type": "object", "additionalProperties": true }
+        }
+      },
+      "additionalProperties": true
+    },
+    "moonPerson": {
+      "type": "object",
+      "required": ["label", "moon_sign", "moon_nakshatra", "moon_pada"],
+      "properties": {
+        "label": { "type": "string" },
+        "moon_sign": { "$ref": "#/$defs/sign" },
+        "moon_nakshatra": { "$ref": "#/$defs/nakshatra" },
+        "moon_pada": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "birth": { "$ref": "#/$defs/birth" },
+        "charts": {
+          "type": "object",
+          "properties": {
+            "D1": { "$ref": "#/$defs/chart" },
+            "D9": { "$ref": "#/$defs/chart" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    },
+    "ashtakoota": {
+      "type": "object",
+      "required": ["Varna", "Vashya", "Tara", "Yoni", "Graha_Maitri", "Gana", "Bhakoot", "Nadi", "total"],
+      "properties": {
+        "Varna": {
+          "allOf": [
+            { "$ref": "#/$defs/kutaScore" },
+            { "properties": { "score": { "maximum": 1 }, "max": { "const": 1 } } }
+          ]
+        },
+        "Vashya": {
+          "allOf": [
+            { "$ref": "#/$defs/kutaScore" },
+            { "properties": { "score": { "maximum": 2 }, "max": { "const": 2 } } }
+          ]
+        },
+        "Tara": {
+          "allOf": [
+            { "$ref": "#/$defs/kutaScore" },
+            { "properties": { "score": { "maximum": 3 }, "max": { "const": 3 } } }
+          ]
+        },
+        "Yoni": {
+          "allOf": [
+            { "$ref": "#/$defs/kutaScore" },
+            { "properties": { "score": { "maximum": 4 }, "max": { "const": 4 } } }
+          ]
+        },
+        "Graha_Maitri": {
+          "allOf": [
+            { "$ref": "#/$defs/kutaScore" },
+            { "properties": { "score": { "maximum": 5 }, "max": { "const": 5 } } }
+          ]
+        },
+        "Gana": {
+          "allOf": [
+            { "$ref": "#/$defs/kutaScore" },
+            { "properties": { "score": { "maximum": 6 }, "max": { "const": 6 } } }
+          ]
+        },
+        "Bhakoot": {
+          "allOf": [
+            { "$ref": "#/$defs/kutaScore" },
+            { "properties": { "score": { "maximum": 7 }, "max": { "const": 7 } } }
+          ]
+        },
+        "Nadi": {
+          "allOf": [
+            { "$ref": "#/$defs/kutaScore" },
+            { "properties": { "score": { "maximum": 8 }, "max": { "const": 8 } } }
+          ]
+        },
+        "total": {
+          "allOf": [
+            { "$ref": "#/$defs/kutaScore" },
+            { "properties": { "score": { "maximum": 36 }, "max": { "const": 36 } } }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "kutaScore": {
+      "type": "object",
+      "required": ["score", "max"],
+      "properties": {
+        "score": { "type": "number", "minimum": 0, "maximum": 36 },
+        "max": { "type": "number", "minimum": 0, "maximum": 36 },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "dosha": {
+      "type": "object",
+      "required": ["name", "present"],
+      "properties": {
+        "name": { "type": "string" },
+        "present": { "type": "boolean" },
+        "cancelled": { "type": "boolean" },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "muhurta": {
+      "type": "object",
+      "required": ["purpose", "moment", "panchanga", "lagna"],
+      "properties": {
+        "purpose": { "type": "string" },
+        "moment": {
+          "type": "object",
+          "required": ["datetime_utc"],
+          "properties": {
+            "datetime_utc": { "type": "string", "format": "date-time" },
+            "place": { "$ref": "#/$defs/place" }
+          },
+          "additionalProperties": true
+        },
+        "panchanga": { "$ref": "#/$defs/panchanga" },
+        "lagna": { "$ref": "#/$defs/lagna" },
+        "hora_lord": { "$ref": "#/$defs/planetName" },
+        "tara": {
+          "type": "string",
+          "enum": ["Janma", "Sampat", "Vipat", "Kshema", "Pratyak", "Saadhana", "Naidhana", "Mitra", "Parama Mitra"]
+        },
+        "first_dasha": { "$ref": "#/$defs/dashaPeriod" },
+        "evaluation": {
+          "type": "object",
+          "properties": {
+            "favourable": { "type": "array", "items": { "type": "string" } },
+            "unfavourable": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "panchanga": {
+      "type": "object",
+      "required": ["tithi", "vara", "nakshatra", "yoga", "karana"],
+      "properties": {
+        "tithi": { "type": "string" },
+        "vara": { "type": "string" },
+        "nakshatra": { "$ref": "#/$defs/nakshatra" },
+        "yoga": { "type": "string" },
+        "karana": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "prasna": {
+      "type": "object",
+      "required": ["question", "moment", "chart", "matter_house"],
+      "properties": {
+        "question": { "type": "string", "minLength": 1 },
+        "moment": {
+          "type": "object",
+          "required": ["datetime_utc"],
+          "properties": {
+            "datetime_utc": { "type": "string", "format": "date-time" },
+            "place": { "$ref": "#/$defs/place" }
+          },
+          "additionalProperties": true
+        },
+        "chart": { "$ref": "#/$defs/chart" },
+        "matter_house": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "moon": { "$ref": "#/$defs/specialPoint" },
+        "ithasala": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/tajakaAspect" }
+        },
+        "eesarpha": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/tajakaAspect" }
+        },
+        "sahams": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 360
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "tajakaAspect": {
+      "type": "object",
+      "required": ["planet_a", "planet_b"],
+      "properties": {
+        "planet_a": { "$ref": "#/$defs/planetName" },
+        "planet_b": { "$ref": "#/$defs/planetName" },
+        "type": { "type": "string" },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "yoga": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "factors": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "result": { "type": "string" },
+        "source": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

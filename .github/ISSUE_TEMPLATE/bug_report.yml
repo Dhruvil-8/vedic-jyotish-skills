@@ -1,0 +1,52 @@
+name: Bug report
+description: Report a broken schema, link, instruction, or safety problem.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Do not include real birth data, API keys, or private
+        readings. For security or privacy issues, follow SECURITY.md instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear, short description.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Skill version
+      placeholder: "2.0.0"
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime and model
+      placeholder: "OpenCode / Claude Code / Cursor, model name"
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Use a fictional payload. Remove names, birth data, and tokens.
+      render: markdown
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I removed all personal and birth data.
+          required: true
+        - label: I did not include copyrighted text or PDFs.
+          required: true
+        - label: This is not a security report.
+          required: true

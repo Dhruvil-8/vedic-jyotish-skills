@@ -1,0 +1,45 @@
+{
+  "schema_version": "2.0",
+  "request_id": "req-demo-001",
+  "reason": "missing_data",
+  "question": "What does my chart say about a career change?",
+  "message": "The D-10 chart is needed to assess career, but the payload only contains D-1. Please supply charts.D10 with its own Lagna and planets, or provide the calculated D-10 from the source engine. I can offer a limited D-1 reading in the meantime, clearly labelled as partial.",
+  "provided": [
+    "metadata",
+    "subject",
+    "charts.D1"
+  ],
+  "missing": [
+    {
+      "path": "charts.D10",
+      "description": "The dashamsa chart used for career and professional reputation.",
+      "required_for": "D-10 career analysis and the strength of the 10th house.",
+      "priority": "high",
+      "example": {
+        "lagna": { "sign": "Sg", "longitude_deg": 254.2 },
+        "planets": [
+          {
+            "id": "mercury",
+            "sign": "Le",
+            "house": 9,
+            "longitude_deg": 130.6,
+            "retrograde": false
+          }
+        ]
+      }
+    },
+    {
+      "path": "dashas.vimsottari.current",
+      "description": "The active mahadasha and antardasha with an as_of date.",
+      "required_for": "Timing claims.",
+      "priority": "medium"
+    }
+  ],
+  "acceptable_formats": [
+    "chart-input.schema.json",
+    "mcp_tool_call",
+    "api_response",
+    "text_summary"
+  ],
+  "notes": "No values have been calculated or inferred by the agent."
+}

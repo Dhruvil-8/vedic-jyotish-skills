@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Dhruvil-8/vedic-jyotish-skills/main/.agents/skills/vedic-jyotish/assets/schemas/chart-request.schema.json",
+  "title": "Vedic Jyotish Chart Data Request",
+  "description": "A structured request for missing or corrected chart data. The agent asks; it never calculates.",
+  "type": "object",
+  "required": ["schema_version", "reason", "missing", "message"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.0"
+    },
+    "request_id": {
+      "type": "string",
+      "description": "Optional correlation id for the request."
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "missing_data",
+        "inconsistent_data",
+        "ambiguous_question",
+        "unsupported_query",
+        "birth_time_uncertain",
+        "convention_unknown"
+      ]
+    },
+    "question": {
+      "type": "string",
+      "description": "The user's original question, if relevant."
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A plain-language explanation of what is needed and why."
+    },
+    "provided": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "JSON paths or section names already supplied."
+    },
+    "missing": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/missingField" }
+    },
+    "inconsistencies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/inconsistency" }
+    },
+    "acceptable_formats": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "chart-input.schema.json",
+          "mcp_tool_call",
+          "api_response",
+          "text_summary"
+        ]
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "missingField": {
+      "type": "object",
+      "required": ["path", "priority"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "JSON path or section, for example charts.D10.lagna."
+        },
+        "description": {
+          "type": "string"
+        },
+        "required_for": {
+          "type": "string",
+          "description": "The claim or technique that depends on this field."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "example": {
+          "description": "An example of the expected shape."
+        }
+      },
+      "additionalProperties": true
+    },
+    "inconsistency": {
+      "type": "object",
+      "required": ["path", "message"],
+      "properties": {
+        "path": { "type": "string" },
+        "expected": { "type": "string" },
+        "found": { "type": "string" },
+        "message": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

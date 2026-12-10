@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security or privacy report
+    url: https://github.com/Dhruvil-8/vedic-jyotish-skills/blob/main/SECURITY.md
+    about: Read the security policy before reporting a vulnerability.
+  - name: Question or discussion
+    url: https://github.com/Dhruvil-8/vedic-jyotish-skills/issues
+    about: Ask a usage question or discuss a technique in the issue tracker.

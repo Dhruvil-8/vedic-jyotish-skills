@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this skill, please cite it using this metadata."
+title: "Vedic Jyotish Agent Skill"
+abstract: "An open-source, calculation-free Vedic Jyotish interpretation skill for Agent Skills-compatible AI runtimes. The skill interprets calculated sidereal, whole-sign chart data from an MCP server, API, or user payload and never calculates astronomical values."
+type: software
+version: 2.0.0
+date-released: 2026-12-10
+license: MIT
+repository-code: "https://github.com/Dhruvil-8/vedic-jyotish-skills"
+url: "https://github.com/Dhruvil-8/vedic-jyotish-skills"
+keywords:
+  - vedic jyotish
+  - jyotish
+  - agent skills
+  - llm
+  - interpretation
+  - parashari
+  - jaimini
+  - tajaka
+authors:
+  - name: "Vedic Jyotish Skill contributors"
