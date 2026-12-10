@@ -123,7 +123,7 @@ npx skills add Dhruvil-8/vedic-jyotish-skills --skill vedic-jyotish
    `https://dhruvil8-pyjhora.hf.space`; see the
    [PyJHora Adapter Guide](.agents/skills/vedic-jyotish/assets/pyjhora-adapter-guide.md))
    or your own MCP/API — and checks birth-data accuracy with you (exact date,
-   time + source + ±uncertainty, place/timezone), because small time/place
+   time + ±uncertainty, place/timezone), because small time/place
    errors drift the Lagna, vargas and dasha dates and would make the reading
    wrong. **Or** prepare a JSON payload conforming to
    [`chart-input.schema.json`](.agents/skills/vedic-jyotish/assets/schemas/chart-input.schema.json).

@@ -46,8 +46,7 @@ value is not.
 ```text
 Date of birth: YYYY-MM-DD            (e.g. 1990-01-01 — year first)
 Exact time: HH:MM:SS (24-hour)       (e.g. 12:34:56 — or write "unknown")
-Time source: hospital record | birth certificate | family report | rectified | don't know
-Time uncertainty: ±___ minutes       (0 = exact from a record; write "unsure" if unknown)
+Time uncertainty: ±___ minutes       (0 = exact; write "unsure" if unknown)
 Place of birth: City, State/Region, Country   (e.g. New Delhi, Delhi, India)
 Coordinates if known: latitude ___ , longitude ___   (decimal degrees; leave blank if unknown)
 Timezone on birth date: UTC+__:__    (e.g. UTC+05:30 — or write "don't know, please look it up")
@@ -67,7 +66,7 @@ Wrong → right:
 
 **Read-back confirmation (mandatory before any engine call):** restate the
 parsed values in plain words — *"1 January 1990, 12:34:56, New Delhi
-(UTC+05:30), time from hospital record, uncertain ±5 minutes"* — and wait for
+(UTC+05:30), uncertain ±5 minutes"* — and wait for
 the user to confirm or correct. Never silently reinterpret an ambiguous date
 or time (e.g. swapping day/month, assuming am/pm, assuming a timezone). If a
 line is missing or ambiguous, ask only for that line; do not guess the rest.
@@ -80,7 +79,7 @@ that are stated, then validate them.
 | Item | Ask | Why it matters | If missing |
 | :--- | :--- | :--- | :--- |
 | **Date** | What is your exact birth date (day/month/year)? Are you certain? | Moon sign/nakshatra, dasha seed, all positions | A timed chart cannot be cast |
-| **Time** | Exact birth time (HH:MM:SS if known), its source (hospital/medical record, family, certificate, astrologer-rectified?), and uncertainty (± how many minutes)? If unsure, say so — do not guess a time. | Lagna, houses, vargas, dasha dates, transits | Ask for a range; if truly unknown or very uncertain, do not claim Lagna, houses, vargas, or dasha dates (see below) |
+| **Time** | Exact birth time (HH:MM:SS if known) and uncertainty (± how many minutes)? If unsure, say so — do not guess a time. | Lagna, houses, vargas, dasha dates, transits | Ask for a range; if truly unknown or very uncertain, do not claim Lagna, houses, vargas, or dasha dates (see below) |
 | **Place** | Town/city of birth + coordinates if known; timezone on that date (incl. DST)? | Lagna, house cusps, time zone conversion | Ask for coordinates or a calculated chart. With our endpoint, `search_city` can resolve a place name |
 | **Question** | What decision or period are you asking about? | Selects the house, varga, and timing layer | Ask before interpreting |
 
@@ -90,7 +89,7 @@ that are stated, then validate them.
   precise dasha dates. Do not present time-sensitive interpretation as if the
   time were exact — label it partial, low/speculative confidence, or stop and
   ask for the exact time instead.
-- Ask whether the user knows a range (morning, afternoon, hospital record) or can
+- Ask whether the user knows a range (morning, afternoon, or a time window) or can
   obtain the time.
 - Offer only a non-timed or partial reading if the calculation source supports it,
   and label it as partial.

@@ -21,11 +21,11 @@ value the engine did not return; emit a `chart-request` instead.
    (`dhruvil8-pyjhora.hf.space`) or the user's own engine/payload. Birth
    details are sent only after an explicit yes (privacy: they leave the
    user's machine to this public free-tier service over HTTPS).
-2. **Accuracy check.** Ask for exact date, time (with source), place and
+2. **Accuracy check.** Ask for exact date, time, place and
    timezone, plus an explicit uncertainty statement — *"which detail are you
    not sure about, and by how much (±minutes)?"* Explain the drift impact
    table in `assets/intake-checklist.md` before calculating. Collect values in
-   that guide's strict fill-in format (YYYY-MM-DD, HH:MM:SS 24-hour, source,
+   that guide's strict fill-in format (YYYY-MM-DD, HH:MM:SS 24-hour,
    ±minutes, City/State/Country, UTC offset) and **read the parsed values back
    for confirmation** — never silently reinterpret an ambiguous date/time or
    assume a timezone before calling the engine. If the time is

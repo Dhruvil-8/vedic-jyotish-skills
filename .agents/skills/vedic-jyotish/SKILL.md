@@ -123,7 +123,7 @@ Before any calculation, ask two things and record the answers:
 2. **Birth-data accuracy.** Briefly explain why accuracy matters, then ask for
    exact values *and* certainty for each item: birth **date** (one day off
    moves the Moon ~13° — Moon sign/nakshatra and the dasha seed can change
-   entirely); **time** with source (hospital record / family / rectified) and
+   entirely); **time** and
    uncertainty in minutes (Lagna moves ~1° per 4 minutes on average; ±2 min
    can flip D-60, ±5 min D-24, ±12 min D-10/D-9 divisions; dasha boundaries
    shift roughly minutes × first-dasha-years ÷ 4 days — e.g. ±5 min with a
@@ -134,7 +134,7 @@ Before any calculation, ask two things and record the answers:
    plainly which detail you are not sure about, and by how much (±minutes)."
    Use the strict fill-in format in
    [`assets/intake-checklist.md`](./assets/intake-checklist.md) (YYYY-MM-DD date,
-   HH:MM:SS 24-hour time, source, ±minutes uncertainty, City/State/Country,
+   HH:MM:SS 24-hour time, ±minutes uncertainty, City/State/Country,
    UTC offset) and **read the parsed values back for confirmation** before any
    engine call. If a value is ambiguous, ask — never reinterpret it silently.*
 
