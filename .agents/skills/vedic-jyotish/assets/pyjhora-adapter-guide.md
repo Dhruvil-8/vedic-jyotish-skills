@@ -111,3 +111,8 @@ value the engine did not return; emit a `chart-request` instead.
 - **Rate limits:** chart endpoints are capped per IP (free tier). On `429`,
   wait for `Retry-After` and reuse cached results; on repeated blocks, tell
   the user and offer a partial reading from already-fetched data.
+- **Longevity endpoint exists but is unused by this skill:** the engine exposes
+  `/chart/longevity` (Alpayu/Madhyayu/Poornayu classification) for API
+  completeness. This skill's scope excludes death timing and longevity
+  prediction, so never call it for a reading or present its values as a
+  lifespan prediction.

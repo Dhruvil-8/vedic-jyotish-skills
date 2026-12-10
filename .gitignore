@@ -22,3 +22,6 @@ Thumbs.db
 # Local secrets and environment files
 .env
 .env.*
+
+# Local project tracking (kept on disk, not published)
+ROADMAP.md

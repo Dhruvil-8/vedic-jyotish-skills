@@ -272,7 +272,6 @@ vedic-jyotish-skills/
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
 ├── SECURITY.md
-├── ROADMAP.md
 ├── CHANGELOG.md
 └── README.md
 ```
