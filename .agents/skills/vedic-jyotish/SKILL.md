@@ -6,7 +6,12 @@ description: >-
   Jaimini, and Tajaka principles. Use for a Jyotish reading, kundli or horoscope
   analysis, birth-chart interpretation, life-area analysis, dasha or marriage or
   career timing, compatibility, remedy guidance, or when the user asks what their
-  chart says. Requires calculated chart data from a Jyotish MCP server or API;
+  chart says. Also use for everyday requests such as "astrology reading",
+  "jyotish reading", "what does my chart say", "tell my future from my
+  horoscope", "meri kundali batao", "janm kundli dekho", "when will I marry or
+  get a job", "is this a good time to start", and similar birth-chart questions
+  in English, Hinglish, or Hindi. Requires calculated chart data from a Jyotish
+  MCP server or API;
   never calculates or invents planetary positions, lagnas, vargas, dasha dates,
   or transits.
 license: MIT

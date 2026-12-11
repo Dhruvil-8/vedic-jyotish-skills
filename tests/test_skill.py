@@ -42,6 +42,9 @@ def test_pyjhora_engine_is_documented():
     guide_text = guide.read_text(encoding="utf-8")
     assert "sodhana" in guide_text.lower()
     assert "bhava-chalit" in guide_text and "whole-sign" in guide_text
+    # Everyday trigger phrasings (description must carry layperson wording)
+    assert "astrology reading" in body and "meri kundali batao" in body
+    assert "what does my chart say" in body
 
 
 def test_reference_map_covers_every_reference():
